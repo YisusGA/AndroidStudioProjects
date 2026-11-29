@@ -19,5 +19,6 @@
         <!-- Color del texto por defecto para todos los botones -->
         <item name="android:textColor">#FFFFFF</item>
         <item name="backgroundTint">#080875</item>
+        <item name="cornerRadius">10dp</item>
     </style>
 </resources>
