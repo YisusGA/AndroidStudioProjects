@@ -32,9 +32,12 @@ class CabeceraFragment : Fragment() {
         }
     }
 
-    // Esta función básicamente recibe una función seleccion, que es un consumer de un String. Y le pasa ese comportamiento de consumer al método de la interface onImagenSeleccionada
-    // Y en el método onViewCreated, se pasa el String que se va a consumir. Y al llamar a la función CabeceraFragment.setImagenListener desde la MainActivity, se consume esta String
-    //  para pasársela a la función rellenarPass(pass: String) de FormularioFragment, que la usa para cambiar el texto de su campo de contraseña
+    // Esta función básicamente recibe una función que hemos llamado seleccion (se podría llamar de
+    // cualquier forma), que es un consumer de un String. Y le pasa ese comportamiento de consumer
+    // al método de la interface onImagenSeleccionada Y en el método onViewCreated, se crea un listener asociado a la imagen,
+    // que lanza la function de aquí al hacer click en el icono. Y al llamar a la función CabeceraFragment.setImagenListener desde la
+    // MainActivity, se consume esta String para pasársela a la función rellenarPass(pass: String)
+    // de FormularioFragment, que la usa para cambiar el texto de su campo de contraseña
     fun setImagenListener(seleccion: (String) -> Unit) {
         listener = object: ImagenListener {
             override fun onImagenSeleccionada(pass:String) {
