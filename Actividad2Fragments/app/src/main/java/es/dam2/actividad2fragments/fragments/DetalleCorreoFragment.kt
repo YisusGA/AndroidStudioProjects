@@ -10,9 +10,9 @@ import es.dam2.actividad2fragments.R
 
 
 class DetalleCorreoFragment : Fragment() {
-    private lateinit var remitente: String
-    private lateinit var destinatario: String
-    private lateinit var cuerpo: String
+    private var remitente = ""
+    private var destinatario = ""
+    private var cuerpo = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +41,11 @@ class DetalleCorreoFragment : Fragment() {
         this.remitente = remitente
         this.destinatario = destinatario
         this.cuerpo = cuerpo
+        // Muestra los datos si la vista ya existe, lo que ocurre en orientación landscape, al
+        // seleccionar un correo y mandar los datos del correo al fragment de detalles qua ya existe
+        // en la vista. Si no existe, esta llamada a mostrarDatos() de aquí no hará nada, y la llamada
+        // que mostrará los datos será la que hay en onViewCreated()
+        mostrarDatos()
     }
 
     private fun mostrarDatos() {
