@@ -25,7 +25,7 @@ class DetalleCorreo : AppCompatActivity() {
         val correo = intent.getParcelableExtra("CorreoSeleccionado", Correo::class.java)
         if (correo != null) {
             val frgDetalleCorreo = supportFragmentManager.findFragmentById(R.id.fragmentContainerViewDetalleCorreo) as DetalleCorreoFragment
-            frgDetalleCorreo.rellenarDatosCorreo(correo.remitente, correo.destinatario, correo.cuerpo)
+            frgDetalleCorreo.rellenarDatosCorreo(correo.remitente, correo.destinatario, correo.cuerpo, correo.image)
         }
 
         binding.btnVolver.setOnClickListener {

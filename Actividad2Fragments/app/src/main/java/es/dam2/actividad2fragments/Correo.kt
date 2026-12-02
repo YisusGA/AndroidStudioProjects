@@ -7,5 +7,6 @@ import kotlinx.parcelize.Parcelize
 data class Correo(
     val remitente: String,
     val destinatario: String,
-    val cuerpo: String
+    val cuerpo: String,
+    val image: Int?
 ) : Parcelable

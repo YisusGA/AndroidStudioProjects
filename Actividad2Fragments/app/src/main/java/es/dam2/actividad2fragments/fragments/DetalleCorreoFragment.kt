@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import es.dam2.actividad2fragments.R
 
@@ -13,6 +14,7 @@ class DetalleCorreoFragment : Fragment() {
     private var remitente = ""
     private var destinatario = ""
     private var cuerpo = ""
+    private var imagen: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,10 +39,14 @@ class DetalleCorreoFragment : Fragment() {
     // que lo que hace es inicializar el valor de las variables. Y en el método onViewCreated de este
     // fragment, que me asegura que la View ya existe, es desde donde lanzo la función mostrarDatos()
 
-    fun rellenarDatosCorreo(remitente: String, destinatario: String, cuerpo: String) {
+    fun rellenarDatosCorreo(remitente: String, destinatario: String, cuerpo: String, imagen: Int?) {
         this.remitente = remitente
         this.destinatario = destinatario
         this.cuerpo = cuerpo
+        this.imagen = null
+        if (imagen != null) {
+           this.imagen = imagen
+        }
         // Muestra los datos si la vista ya existe, lo que ocurre en orientación landscape, al
         // seleccionar un correo y mandar los datos del correo al fragment de detalles qua ya existe
         // en la vista. Si no existe, esta llamada a mostrarDatos() de aquí no hará nada, y la llamada
@@ -52,5 +58,12 @@ class DetalleCorreoFragment : Fragment() {
         view?.findViewById<TextView>(R.id.txtRemitenteFragmentCorreo)?.text = String.format("De: $remitente")
         view?.findViewById<TextView>(R.id.txtDestinatarioFragmentCorreo)?.text = String.format("Para: $destinatario")
         view?.findViewById<TextView>(R.id.txtCuerpoFragmentCorreo)?.text = cuerpo
+        val imageView = view?.findViewById<ImageView>(R.id.imgCuerpoFragmentCorreo)
+        if (imagen != null) {
+            imageView?.setImageResource(imagen!!)
+            imageView?.visibility = View.VISIBLE
+        } else {
+            imageView?.visibility = View.GONE
+        }
     }
 }

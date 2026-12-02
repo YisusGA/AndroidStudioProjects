@@ -36,9 +36,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         dataset = mutableListOf(
-            Correo("Jimmy", "Johan", "Vamos a echarnos un Isaac"),
-            Correo("Yisus", "C.C.", "Relaja la raja, que tu asignatura es optativa"),
-            Correo("Yasmin", "Raquel", "¿Mañana podemos hacer un ejercicio tipo examen?")
+            Correo("Jimmy", "Johan", "Vamos a echarnos un Isaac", null),
+            Correo("Yisus", "C.C.", "Relaja la raja, que tu asignatura es optativa", null),
+            Correo("Yasmin", "Raquel", "¿Mañana podemos hacer un ejercicio tipo examen?", null),
+            Correo("Alberto", "@all", "Las navidades han hecho magia, chavales", R.drawable.meme_gato_mago)
         )
 
         val frgListaCorreo =
@@ -54,7 +55,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 Configuration.ORIENTATION_LANDSCAPE -> {
                     val frgDetalleCorreo = supportFragmentManager.findFragmentById(R.id.fragmentContainerViewDetalleCorreo) as DetalleCorreoFragment
-                    frgDetalleCorreo.rellenarDatosCorreo(correo.remitente, correo.destinatario, correo.cuerpo)
+                    frgDetalleCorreo.rellenarDatosCorreo(correo.remitente, correo.destinatario, correo.cuerpo, correo.image)
                 }
                 else -> {
                     TODO()
@@ -67,7 +68,7 @@ class MainActivity : AppCompatActivity() {
         correoSeleccionado = savedInstanceState?.getParcelable("correoSeleccionado", Correo::class.java)
         if (correoSeleccionado !=  null && resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
             val frgDetalleCorreo = supportFragmentManager.findFragmentById(R.id.fragmentContainerViewDetalleCorreo) as DetalleCorreoFragment
-            frgDetalleCorreo.rellenarDatosCorreo(correoSeleccionado!!.remitente, correoSeleccionado!!.destinatario, correoSeleccionado!!.cuerpo)
+            frgDetalleCorreo.rellenarDatosCorreo(correoSeleccionado!!.remitente, correoSeleccionado!!.destinatario, correoSeleccionado!!.cuerpo, correoSeleccionado!!.image)
         }
     }
 
